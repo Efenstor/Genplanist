@@ -1,10 +1,10 @@
 #!/bin/sh
 # Act Maker
 # Made by Efenstor, copyleft 2026
-version=1.2
+version=1.21
 
 # Use LibreOffice from Flatpak
-lo_flatpak=0
+lo_flatpak=1
 
 # Template files
 template="шаблон_акта.fodt"
@@ -340,7 +340,7 @@ replace "$r_num" "$a_num" "$tmpfile"
 replace "$r_date" "$a_date_spellout" "$tmpfile"
 replace "$r_actdate" "$a_actdate_spellout" "$tmpfile"
 if [ "$stag" ]; then
-  rj=$(sed -n "s|.*\(.*<text:span.*###РАБОТЫ###.*</text:span>\).*|\1|p" "$template")
+  rj=$(sed -n "s|.*\(.*<text:span.*$r_job.*</text:span>\).*|\1|p" "$template")
   replace "$rj" "$a_jobfull" "$tmpfile"
 else
   replace "$r_job" "$a_jobfull" "$tmpfile"

@@ -390,7 +390,7 @@ cp -f "$template" "$tmpfile"
 replace "$r_num" "$a_num" "$tmpfile"
 replace "$r_date" "$a_date_spellout" "$tmpfile"
 if [ "$stag" ]; then
-  rj=$(sed -n "s|.*\(.*<text:span.*###РАБОТЫ###.*</text:span>\).*|\1|p" "$template")
+  rj=$(sed -n "s|.*\(.*<text:span.*$r_job.*</text:span>\).*|\1|p" "$template")
   replace "$rj" "$a_jobfull" "$tmpfile"
 else
   replace "$r_job" "$a_jobfull" "$tmpfile"

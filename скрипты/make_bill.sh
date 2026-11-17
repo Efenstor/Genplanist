@@ -1,7 +1,7 @@
 #!/bin/sh
 # Bill Maker
 # Made by Efenstor, copyleft 2026
-version=1.2
+version=1.21
 
 # Use LibreOffice from Flatpak
 lo_flatpak=1
@@ -12,6 +12,7 @@ template="шаблон_счёта.fods"
 # Replaceable strings
 r_billnum="###НОМЕРСЧЁТА###"
 r_billdate="###ДАТАСЧЁТА###"
+r_billtype="###ТИП###"
 r_num="###НОМЕР###"
 r_job="###РАБОТЫ###"
 r_billprice="###СТОИМОСТЬ###"
@@ -299,7 +300,7 @@ else
 fi
 
 # Try to extract the style tag from the template
-stag=$(sed -n "s/.*\(<text:span.*>\)$r_job.*/\1/p" "$template")
+stag=$(sed -n "s/.*\(<text:span.*>\)$r_billtype.*/\1/p" "$template")
 if [ "$stag" ]; then
   stagcl="</text:span>"
 else
@@ -308,14 +309,14 @@ fi
 
 # Prepare values
 if [ "$a_billtype" ]; then
-  a_jobfull="$stag"$(echo "$a_billtype" | sed 's/^\(.\)/\u\1/')". ""$stagcl"
+  a_billtypefull="$stag"$(echo "$a_billtype" | sed 's/^\(.\)/\u\1/')". ""$stagcl"
 fi
-a_jobfull="$a_jobfull""$stag"$(echo "$a_job" | sed 's/^\(.\)/\u\1/')"$stagcl"
+a_jobfull=$(echo "$a_job" | sed 's/^\(.\)/\u\1/')
 if [ "$a_obj" ]; then
-  a_jobfull="$a_jobfull""$r_obj_text""$stag"«"$a_obj"»"$stagcl"
+  a_jobfull="$a_jobfull""$r_obj_text"«"$a_obj"»
 fi
 if [ "$a_addr" ]; then
-  a_jobfull="$a_jobfull""$r_addr_text""$stag""$a_addr""$stagcl"
+  a_jobfull="$a_jobfull""$r_addr_text""$a_addr"
 fi
 a_jobfull="$a_jobfull".
 if [ "$a_num" ]; then
@@ -347,12 +348,15 @@ cp -f "$template" "$tmpfile"
 # Replace strings in the temporary files
 replace "$r_billnum" "$a_billnum" "$tmpfile"
 replace "$r_billdate" "$a_billdate_spellout" "$tmpfile"
-if [ "$stag" ]; then
-  rj=$(sed -n "s|.*\(.*<text:span.*###РАБОТЫ###.*</text:span>\).*|\1|p" "$template")
-  replace "$rj" "$a_jobfull" "$tmpfile"
-else
-  replace "$r_job" "$a_jobfull" "$tmpfile"
+if [ "$a_billtype" ]; then
+  if [ "$stag" ]; then
+    rj=$(sed -n "s|.*\(.*<text:span.*$r_billtype.*</text:span>\).*|\1|p" "$template")
+    replace "$rj" "$a_billtypefull" "$tmpfile"
+  else
+    replace "$r_billtype" "$a_billtypefull" "$tmpfile"
+  fi
 fi
+replace "$r_job" "$a_jobfull" "$tmpfile"
 replace "$r_billprice" "$a_billprice_gr" "$tmpfile"
 replace "$r_billprice_spellout" "$a_billprice_spellout" "$tmpfile"
 
