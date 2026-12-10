@@ -2,7 +2,7 @@
 A,9.5,[TRACK1,ltypeshp.shx,R=75,S=2.5,X=-1.4,Y=.647],1,[TRACK1,ltypeshp.shx,R=-75,S=2.5,X=-2.4,Y=-.647],0
 *сплошная со стрелками 2, Сплошная со стрелками (x1.5) -->-->-->-->-->
 A,14.25,[TRACK1,ltypeshp.shx,R=75,S=2.5,X=-1.4,Y=.647],1,[TRACK1,ltypeshp.shx,R=-75,S=2.5,X=-2.4,Y=-.647],0
-*сплошная со стрелками 3, Сплошная со стрелками (x2) -->-->-->-->-->
+*сплошная со стрелками 3, Сплошная со стрелками (x2) --->--->--->--->--->
 A,19,[TRACK1,ltypeshp.shx,R=75,S=2.5,X=-1.4,Y=.647],1,[TRACK1,ltypeshp.shx,R=-75,S=2.5,X=-2.4,Y=-.647],0
 *штриховая со стрелками 1, Штриховая со стрелками (x1) -> -> -> -> -> ->
 A,6.5,[TRACK1,ltypeshp.shx,R=75,S=2.5,X=-1.4,Y=.647],1,[TRACK1,ltypeshp.shx,R=-75,S=2.5,X=-2.4,Y=-.647],-3,0
@@ -24,3 +24,9 @@ A,0.01,[TRACK1,ltypeshp.shx,R=105,S=1.5,X=1.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-
 A,0.01,[TRACK1,ltypeshp.shx,R=105,S=1.5,X=1.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-105,S=1.5,X=0.4,Y=-.388],1.5,[TRACK1,ltypeshp.shx,R=105,S=1.5,X=1.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-105,S=1.5,X=0.4,Y=-.388],11.25,[TRACK1,ltypeshp.shx,R=75,S=1.5,X=-0.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-75,S=1.5,X=-1.4,Y=-.388],1.5,[TRACK1,ltypeshp.shx,R=75,S=1.5,X=-0.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-75,S=1.5,X=-1.4,Y=-.388],-3,0
 *кабель B3, Кабель B3 (x2) <<--->> <<--->> <<--->>
 A,0.01,[TRACK1,ltypeshp.shx,R=105,S=1.5,X=1.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-105,S=1.5,X=0.4,Y=-.388],1.5,[TRACK1,ltypeshp.shx,R=105,S=1.5,X=1.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-105,S=1.5,X=0.4,Y=-.388],15,[TRACK1,ltypeshp.shx,R=75,S=1.5,X=-0.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-75,S=1.5,X=-1.4,Y=-.388],1.5,[TRACK1,ltypeshp.shx,R=75,S=1.5,X=-0.4,Y=.388],1,[TRACK1,ltypeshp.shx,R=-75,S=1.5,X=-1.4,Y=-.388],-3,0
+*лоток 1, Лоток укреплённый (x1) ->|->|->|->|->|->|->
+A,9.5,[TRACK1,ltypeshp.shx,R=75,S=2.5,X=-1.4,Y=.647],1,[TRACK1,ltypeshp.shx,R=-75,S=2.5,X=-2.4,Y=-.647],1,[TRACK1,ltypeshp.shx,S=1.5,X=-1.0,Y=0],0
+*лоток 2, Лоток укреплённый (x1.5) -->|-->|-->|-->|-->
+A,14.25,[TRACK1,ltypeshp.shx,R=75,S=2.5,X=-1.4,Y=.647],1,[TRACK1,ltypeshp.shx,R=-75,S=2.5,X=-2.4,Y=-.647],1,[TRACK1,ltypeshp.shx,S=1.5,X=-1.0,Y=0],0
+*лоток 3, Лоток укреплённый (x2) --->|--->|--->|--->|--->
+A,19,[TRACK1,ltypeshp.shx,R=75,S=2.5,X=-1.4,Y=.647],1,[TRACK1,ltypeshp.shx,R=-75,S=2.5,X=-2.4,Y=-.647],1,[TRACK1,ltypeshp.shx,S=1.5,X=-1.0,Y=0],0
