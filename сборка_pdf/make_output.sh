@@ -8,6 +8,8 @@
 DSTNAME="ПЗУ"  # имя pdf собранного файла
 RANGE="2-end"  # промежуток нумерации
 FIRST_PAGE=2  # номер первой страницы
+SRCDIR_PDF="."  # директория с PDF файлами
+SRCDIR_MISC="."  # директория с остальными файлами
 DSTDIR="ВЫДАЧА"  # имя директории для сборки
 
 
@@ -24,7 +26,7 @@ better_cp() {
 
 cpdf_find() {
   # Case-insensitive find, sort and make the cpdf arguments
-  files=$(find . -maxdepth 1 -type f -iname '*.pdf' | sort -f)
+  files=$(find "$SRCDIR_PDF" -maxdepth 1 -type f -iname '*.pdf' | sort -f)
   if [ ! "$files" ]; then
     echo "Не найдено ни одного PDF файла!"
     exit
@@ -73,6 +75,7 @@ fi
 
 # Copy source files
 echo "Копируем файлы..."
+cd "$SRCDIR_MISC"
 better_cp '*.dwg' "$DSTDIR"
 better_cp '*.doc' "$DSTDIR"
 better_cp '*.docx' "$DSTDIR"
@@ -82,6 +85,7 @@ better_cp '*.jpeg' "$DSTDIR"
 better_cp '*.tif' "$DSTDIR"
 better_cp '*.tiff' "$DSTDIR"
 better_cp '*.png' "$DSTDIR"
+better_cp '*.bmp' "$DSTDIR"
 
 # Done
 echo "Готово!"
